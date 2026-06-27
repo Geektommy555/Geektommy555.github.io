@@ -39,6 +39,29 @@ npm run dev
 
 默认开发地址为 `http://localhost:3000`。
 
+## 每日简报工作流
+
+### 手动生成当天简报模板
+
+```bash
+npm run new-brief
+```
+
+脚本会在 `briefs/inbox/` 下创建当天的简报模板文件。你只需要补充正文，然后执行：
+
+```bash
+npm run publish-briefs
+```
+
+这条命令会自动完成：
+
+- 导入 `briefs/inbox/` 里的简报
+- 生成标准文章到 `content/YYYY/MM/DD/`
+- 校验 frontmatter、日期、slug 和正文
+- 重新构建站点与搜索索引
+
+如果要更新线上网站，再把改动 push 到 `main` 分支即可，GitHub Pages 会自动重新发布。
+
 ## 自动新建文章
 
 ```bash
@@ -75,6 +98,7 @@ briefs/inbox/
 npm run sync-briefs
 npm run dev
 npm run build
+npm run publish-briefs
 ```
 
 系统会自动：
@@ -92,6 +116,7 @@ npm run build
 - 今天这篇 “GitHub 开源项目每日热点投资简报” 已经在网站内容目录中
 - 目标文件固定写入为 `github_hot_investment_brief_YYYY-MM-DD.md`
 - 如果当天简报已存在，导入脚本会自动跳过重复文件
+- `npm run build` 现在会先自动执行内容校验，避免错误内容被一起发布
 
 ## 内容校验
 
@@ -156,11 +181,35 @@ https://<username>.github.io/
 
 ## 常用工作流
 
-1. 导入 GitHub 简报：把 Markdown 放进 `briefs/inbox/`
-2. 新增普通文章：运行 `npm run new-post`
-3. 检查内容：运行 `npm run validate-content`
-4. 本地预览：运行 `npm run dev`
-5. 构建发布：运行 `npm run build`
+1. 手动创建当天简报模板：运行 `npm run new-brief`
+2. 导入 GitHub 简报：把 Markdown 放进 `briefs/inbox/` 或直接使用上一步模板
+3. 一键导入并构建：运行 `npm run publish-briefs`
+4. 新增普通文章：运行 `npm run new-post`
+5. 检查内容：运行 `npm run validate-content`
+6. 本地预览：运行 `npm run dev`
+7. 构建发布：运行 `npm run build`
+
+## 自动同步建议
+
+如果你已经在 Codex 里安排了“GitHub 开源项目每日热点投资简报”的自动生成任务，建议把自动任务的输出固定写到：
+
+```text
+briefs/inbox/
+```
+
+推荐输出文件名格式：
+
+```text
+github-hot-investment-brief-YYYY-MM-DD.md
+```
+
+推荐自动任务的后续动作：
+
+1. 生成当天简报 Markdown 到 `briefs/inbox/`
+2. 运行 `npm run publish-briefs`
+3. 提交并 push 到 `main`
+
+这样每次新的简报生成后，仓库内容、网站页面和 GitHub Pages 部署都会自动更新。
 
 ## 后续扩展方向
 

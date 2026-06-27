@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "new-brief": "node scripts/new-brief.ts",
     "sync-briefs": "node scripts/import-briefs.ts",
     "dev": "node --run sync-briefs && next dev",
-    "build": "node --run sync-briefs && next build --webpack && pagefind --site out",
+    "build": "node --run sync-briefs && node --run validate-content && next build --webpack && pagefind --site out",
+    "publish-briefs": "node --run sync-briefs && node --run validate-content && next build --webpack && pagefind --site out",
     "new-post": "node scripts/new-post.ts",
     "start": "next start",
     "lint": "eslint",
