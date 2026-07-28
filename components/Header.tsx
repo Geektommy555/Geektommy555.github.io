@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const navItems = [
   { label: "首页", href: "/" },
+  { label: "7月黑客松", href: "/july-hackathon" },
   { label: "归档", href: "/archive" },
   { label: "分类", href: "/categories" },
   { label: "标签", href: "/tags" },

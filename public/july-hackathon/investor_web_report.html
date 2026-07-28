@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AdventureX 2026 项目投资人视角精选报告</title>
+  <meta name="description" content="AdventureX 2026 黑客松项目 Top X 投资洞察、现场证据、GitHub 对标、商业化判断。">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d7deea;
+      --soft: #f6f8fb;
+      --navy: #14213d;
+      --teal: #0f766e;
+      --gold: #b7791f;
+      --red: #b42318;
+      --blue: #2563eb;
+      --white: #ffffff;
+      --mint: #e8f6f3;
+      --amber: #fff7ed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .hero {
+      min-height: 78vh;
+      display: grid;
+      align-items: end;
+      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(10, 18, 34, .25), rgba(10, 18, 34, .9)),
+        url("web_images/18_hackathon_venue_overview.jpg") center / cover no-repeat;
+      padding: 56px 24px 72px;
+    }
+    .wrap { width: min(1180px, calc(100vw - 40px)); margin: 0 auto; }
+    .hero h1 {
+      max-width: 980px;
+      margin: 0 0 18px;
+      font-size: clamp(36px, 5.4vw, 72px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .hero p { max-width: 820px; margin: 0; font-size: clamp(17px, 2vw, 23px); color: #edf2fb; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .pill {
+      border: 1px solid rgba(255,255,255,.34);
+      background: rgba(255,255,255,.12);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    section { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    h2 { margin: 0 0 18px; font-size: clamp(26px, 4vw, 42px); line-height: 1.15; letter-spacing: 0; }
+    h3 { margin: 12px 0 10px; font-size: 23px; line-height: 1.25; letter-spacing: 0; }
+    p { margin: 0 0 14px; }
+    .lead { font-size: 19px; color: #344054; max-width: 900px; }
+    .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+    .summary article, .project-card, .note, .source-box, .finding {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--white);
+    }
+    .summary article { padding: 18px; }
+    .summary strong { display: block; font-size: 28px; line-height: 1.1; color: var(--navy); }
+    .summary span { color: var(--muted); font-size: 14px; }
+    .rank-table, .question-table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+    th { background: var(--navy); color: #fff; text-align: left; }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .num { text-align: right; white-space: nowrap; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+    .note, .finding { padding: 20px; background: var(--soft); }
+    .note b, .finding b { color: var(--navy); }
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(280px, 42%) 1fr;
+      gap: 0;
+      overflow: hidden;
+      margin-top: 22px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      padding: 8px;
+      background: #eef2f7;
+      align-content: start;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 6px;
+      background: #d8dee9;
+    }
+    .gallery img:first-child:nth-last-child(2),
+    .gallery img:first-child:nth-last-child(2) ~ img,
+    .gallery img:first-child:nth-last-child(1) {
+      aspect-ratio: 16 / 10;
+    }
+    .project-card .body { padding: 24px; }
+    .rank-line { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--teal); font-size: 13px; font-weight: 700; }
+    .rank-line span { border: 1px solid #b6ddd7; background: var(--mint); color: var(--teal); border-radius: 999px; padding: 4px 9px; }
+    .rank-line .rank { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .source-box { padding: 20px; margin-top: 22px; background: #fff; }
+    .sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .sources a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fff; }
+    .sources b { display: block; color: var(--navy); }
+    .sources span { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .warning { background: var(--amber); border-left: 4px solid var(--gold); padding: 16px 18px; border-radius: 8px; margin-top: 20px; }
+    footer { padding: 36px 0; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .hero { min-height: 74vh; padding-top: 36px; }
+      .summary, .grid-3, .sources { grid-template-columns: 1fr; }
+      .project-card { grid-template-columns: 1fr; }
+      .rank-table, .question-table { display: block; overflow-x: auto; white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <h1>AdventureX 2026 项目投资人视角精选报告</h1>
+      <p>基于本地 49 张照片、18 个视频关键帧、项目库整理和公开 GitHub 对标，本版将 Top 5 调整为 Top X。Top X 只保留能被本地材料直接支撑的项目；无法确认项目名或证据不足的项目不进入排序。</p>
+      <div class="meta">
+        <span class="pill">49/49 照片复核</span>
+        <span class="pill">18/18 视频关键帧已保存</span>
+        <span class="pill">Top X = 10 个重点项目</span>
+        <span class="pill">证据优先版</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>Executive Summary</h2>
+        <p class="lead"><strong>本轮修订后，重点关注不再是固定 Top 5，而是 Top X：10 个有本地材料支撑的项目。</strong> 原来的 Occam、NervusOS、FinSight、Dolly 仍是最接近投资转化的项目；SecondSight 因真实安全场景和低成本部署逻辑进入优先投入；好朋狗、PocketFriend、老人与狗、身心如意/智能按摩机器人进入 Top 关注。</p>
+        <div class="summary">
+          <article><strong>49</strong><span>本地照片已生成接触表并复核</span></article>
+          <article><strong>18</strong><span>视频关键帧已保存到材料文件夹</span></article>
+          <article><strong>10</strong><span>Top X 重点关注项目</span></article>
+          <article><strong>12</strong><span>GitHub 类似案例补充</span></article>
+        </div>
+        <div class="warning"><strong>材料边界：</strong>本报告只把本地照片、视频关键帧或项目库中能直接对应的项目纳入 Top X。公开网页未能稳定提供点名项目的项目级资料，因此不把外部检索结果作为项目事实来源；投资判断属于基于现有材料的主观观点。</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Top X 排名</h2>
+        <p class="lead">排序综合考虑痛点真实度、付费方清晰度、AI 必要性、壁垒形成可能、从 demo 到商业产品的路径，以及本轮新增照片证据强度。</p>
+        <table class="rank-table">
+          <thead><tr><th>Rank</th><th>Project</th><th>Bucket</th><th>Score</th><th>Investor View</th></tr></thead>
+          <tbody>
+            <tr><td class="num">1</td><td>Occam / 奥卡姆剃刀</td><td>优先投入</td><td class="num">9.0</td><td>企业事故复盘、保险勘查和工业安全审计的付费方更清楚，AI 的价值在证据结构化和可审计推理。</td></tr>
+            <tr><td class="num">2</td><td>NervusOS</td><td>优先投入</td><td class="num">8.7</td><td>机器人应用层/运行时有平台上限，但通用 OS 叙事过大，黑客松阶段应先证明垂直任务复用。</td></tr>
+            <tr><td class="num">3</td><td>FinSight</td><td>优先投入</td><td class="num">8.3</td><td>个人资产体检比“AI 荐股”更合规、更真实，也更容易用截图导入建立低门槛入口。</td></tr>
+            <tr><td class="num">4</td><td>Dolly</td><td>优先投入</td><td class="num">8.2</td><td>自动剪辑方向很拥挤，真正机会是 AI production crew：拍摄前规划、拍摄中调度、拍摄后产出。</td></tr>
+            <tr><td class="num">5</td><td>SecondSight</td><td>优先投入</td><td class="num">8.0</td><td>道路盲区碰撞预警是高价值安全场景，低成本摄像头 + 本地视觉模型比泛泛的 AI 硬件更容易落地。</td></tr>
+            <tr><td class="num">6</td><td>ConvoSight / 语见</td><td>战略观察</td><td class="num">7.9</td><td>听障沟通辅助的社会价值强，通用 AI 眼镜会提供底座，垂直应用机会在低延迟字幕、语气和场景提示。</td></tr>
+            <tr><td class="num">7</td><td>Pengiu / 好朋狗</td><td>Top 关注</td><td class="num">7.7</td><td>狗狗智能社交项圈把宠物、定位、线下同伴匹配和主人社交连成闭环，场景比泛社交更具触发点。</td></tr>
+            <tr><td class="num">8</td><td>PocketFriend / 岛民</td><td>Top 关注</td><td class="num">7.1</td><td>完成度和视觉记忆点强，但商业逻辑更像潮玩硬件 + 线下活动运营，不是纯 AI 项目。</td></tr>
+            <tr><td class="num">9</td><td>DogLife / 老人与狗</td><td>Top 关注</td><td class="num">7.0</td><td>“以狗的视角降低社交压力”有情绪价值，若落到老人陪伴、儿童互动教育或社交焦虑干预，才有明确付费方。</td></tr>
+            <tr><td class="num">10</td><td>身心如意 / 智能按摩机器人</td><td>Top 关注</td><td class="num">6.8</td><td>办公室和康养场景刚需存在，但机械臂触碰人体的安全责任、硬件成本和服务标准化会显著拉长商业化周期。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>照片复核结论</h2>
+        <div class="grid-3">
+          <div class="finding"><b>所有照片已纳入复核。</b><br>本地文件夹共 49 张照片，我已生成 4 张 contact sheet：前三张各 16 张，第四张 1 张，并逐张浏览识别项目线索。</div>
+          <div class="finding"><b>视频截图已可直接入材料。</b><br>18 个视频关键帧已保存在 <code>keyframes_for_materials/</code>，本轮新增项目图集则集中在 <code>project_images/</code>。</div>
+          <div class="finding"><b>点名项目处理方式不同。</b><br>好朋狗和 PocketFriend 证据充分；老人与狗有明确单张证据；其余未能直接对应材料的名称不进入 Top X。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Top X 投资拆解与图片证据</h2>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/occam_01.jpg" alt="Occam / 奥卡姆剃刀 现场证据 1">
+            <img src="web_images/occam_02.jpg" alt="Occam / 奥卡姆剃刀 现场证据 2">
+            <img src="web_images/occam_03.jpg" alt="Occam / 奥卡姆剃刀 现场证据 3">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#1</span><span>优先投入</span><span>9.0</span></div>
+            <h3>Occam / 奥卡姆剃刀</h3>
+            <p><strong>投资判断：</strong>企业事故复盘、保险勘查和工业安全审计的付费方更清楚，AI 的价值在证据结构化和可审计推理。</p>
+            <p><strong>商业化建议：</strong>先避开刑侦司法长周期，从保险/工地/矿山/工业安全 PoC 切入；壁垒做在证据图谱、审计日志、行业模板和复盘报告格式。</p>
+            <p><strong>证据：</strong>IMG_5241.JPG、IMG_5242.JPG、01_Occam 关键帧</p>
+            <p><strong>下一步尽调：</strong>需要样例复盘报告、客户试点、证据链审计口径。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/nervusos_01.jpg" alt="NervusOS 现场证据 1">
+            <img src="web_images/nervusos_02.jpg" alt="NervusOS 现场证据 2">
+            <img src="web_images/nervusos_03.jpg" alt="NervusOS 现场证据 3">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#2</span><span>优先投入</span><span>8.7</span></div>
+            <h3>NervusOS</h3>
+            <p><strong>投资判断：</strong>机器人应用层/运行时有平台上限，但通用 OS 叙事过大，黑客松阶段应先证明垂直任务复用。</p>
+            <p><strong>商业化建议：</strong>聚焦桌面机械臂、展会机器人或教育机器人，做 3 个高频任务模板和 SDK 接入闭环。</p>
+            <p><strong>证据：</strong>IMG_5275 2.JPG、IMG_5276 2.JPG、03_NervusOS 关键帧</p>
+            <p><strong>下一步尽调：</strong>需要硬件接入清单、任务模板复用率、开发者愿意接入的证据。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/finsight_01.jpg" alt="FinSight 现场证据 1">
+            <img src="web_images/finsight_02.jpg" alt="FinSight 现场证据 2">
+            <img src="web_images/finsight_03.jpg" alt="FinSight 现场证据 3">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#3</span><span>优先投入</span><span>8.3</span></div>
+            <h3>FinSight</h3>
+            <p><strong>投资判断：</strong>个人资产体检比“AI 荐股”更合规、更真实，也更容易用截图导入建立低门槛入口。</p>
+            <p><strong>商业化建议：</strong>风险计算保持确定性和可审计，AI 只做解释、投教和问答；商业化可走 B2C 订阅、理财顾问工具或金融机构白标。</p>
+            <p><strong>证据：</strong>IMG_5266.JPG、IMG_5267.JPG、04_FinSight 关键帧</p>
+            <p><strong>下一步尽调：</strong>需要截图识别准确率、风险模型说明、合规措辞边界。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/dolly_01.jpg" alt="Dolly 现场证据 1">
+            <img src="web_images/dolly_02_context.jpg" alt="Dolly 现场证据 2">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#4</span><span>优先投入</span><span>8.2</span></div>
+            <h3>Dolly</h3>
+            <p><strong>投资判断：</strong>自动剪辑方向很拥挤，真正机会是 AI production crew：拍摄前规划、拍摄中调度、拍摄后产出。</p>
+            <p><strong>商业化建议：</strong>先切播客、访谈、课程录制，量化节省时间、发布频率提升和多机位工作流完成度。</p>
+            <p><strong>证据：</strong>IMG_5289.JPG；照片证据较少，需团队补 demo</p>
+            <p><strong>下一步尽调：</strong>需要多机位拍摄样例、剪辑前后耗时对比、创作者复用率。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/secondsight_01.jpg" alt="SecondSight 现场证据 1">
+            <img src="web_images/secondsight_02_context.jpg" alt="SecondSight 现场证据 2">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#5</span><span>优先投入</span><span>8.0</span></div>
+            <h3>SecondSight</h3>
+            <p><strong>投资判断：</strong>道路盲区碰撞预警是高价值安全场景，低成本摄像头 + 本地视觉模型比泛泛的 AI 硬件更容易落地。</p>
+            <p><strong>商业化建议：</strong>优先做校园、园区、工地路口试点；用事故风险降低、部署成本和误报率证明价值。</p>
+            <p><strong>证据：</strong>IMG_5304.JPG；本轮照片复核新增重点</p>
+            <p><strong>下一步尽调：</strong>需要真实路口测试、昼夜/雨雾/遮挡场景指标、责任边界。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/convosight_01.jpg" alt="ConvoSight / 语见 现场证据 1">
+            <img src="web_images/convosight_02_context.jpg" alt="ConvoSight / 语见 现场证据 2">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#6</span><span>战略观察</span><span>7.9</span></div>
+            <h3>ConvoSight / 语见</h3>
+            <p><strong>投资判断：</strong>听障沟通辅助的社会价值强，通用 AI 眼镜会提供底座，垂直应用机会在低延迟字幕、语气和场景提示。</p>
+            <p><strong>商业化建议：</strong>先做低成本眼镜或手机端原型，围绕真实听障用户验证噪声环境准确率、延迟、隐私接受度。</p>
+            <p><strong>证据：</strong>IMG_5290.JPG；原材料中项目名和画面可识别</p>
+            <p><strong>下一步尽调：</strong>需要真实用户访谈、噪声测试、佩戴体验和隐私授权流程。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/pengiu_01.jpg" alt="Pengiu / 好朋狗 现场证据 1">
+            <img src="web_images/pengiu_02.jpg" alt="Pengiu / 好朋狗 现场证据 2">
+            <img src="web_images/pengiu_03.jpg" alt="Pengiu / 好朋狗 现场证据 3">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#7</span><span>Top 关注</span><span>7.7</span></div>
+            <h3>Pengiu / 好朋狗</h3>
+            <p><strong>投资判断：</strong>狗狗智能社交项圈把宠物、定位、线下同伴匹配和主人社交连成闭环，场景比泛社交更具触发点。</p>
+            <p><strong>商业化建议：</strong>不要先做大社交网络，先从高密度社区、公园、宠物活动和宠物店合作做冷启动；商业化放在硬件毛利、活动会员、宠物服务导流。</p>
+            <p><strong>证据：</strong>IMG_5375.JPG、IMG_5377.jpg、IMG_5383.JPG；本轮照片复核重点上调</p>
+            <p><strong>下一步尽调：</strong>需要项圈成本、定位/碰一碰准确率、主人隐私授权、线下活动转化率。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/pocketfriend_01.jpg" alt="PocketFriend / 岛民 现场证据 1">
+            <img src="web_images/pocketfriend_02.jpg" alt="PocketFriend / 岛民 现场证据 2">
+            <img src="web_images/pocketfriend_03.jpg" alt="PocketFriend / 岛民 现场证据 3">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#8</span><span>Top 关注</span><span>7.1</span></div>
+            <h3>PocketFriend / 岛民</h3>
+            <p><strong>投资判断：</strong>完成度和视觉记忆点强，但商业逻辑更像潮玩硬件 + 线下活动运营，不是纯 AI 项目。</p>
+            <p><strong>商业化建议：</strong>用限量硬件、活动联名、校园/展会社交任务验证复购和留存；AI 只做角色成长、任务生成和低风险陪伴。</p>
+            <p><strong>证据：</strong>IMG_5217.JPG、IMG_5219.JPG、08_Pocket Friend 关键帧</p>
+            <p><strong>下一步尽调：</strong>需要 BOM、首批留存、社交触发频次和内容安全边界。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/doglife_01.jpg" alt="DogLife / 老人与狗 现场证据 1">
+            <img src="web_images/doglife_02_context.jpg" alt="DogLife / 老人与狗 现场证据 2">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#9</span><span>Top 关注</span><span>7.0</span></div>
+            <h3>DogLife / 老人与狗</h3>
+            <p><strong>投资判断：</strong>“以狗的视角降低社交压力”有情绪价值，若落到老人陪伴、儿童互动教育或社交焦虑干预，才有明确付费方。</p>
+            <p><strong>商业化建议：</strong>从养老机构、心理疗愈活动、亲子教育试点切入，不建议先做大众消费机器人陪伴。</p>
+            <p><strong>证据：</strong>IMG_5299.JPG；有清晰项目照，但材料量少</p>
+            <p><strong>下一步尽调：</strong>需要真实老人/家庭用户测试、陪伴时长、活动复购和安全责任边界。</p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="gallery">
+            <img src="web_images/ergonomic_01.jpg" alt="身心如意 / 智能按摩机器人 现场证据 1">
+            <img src="web_images/ergonomic_02.jpg" alt="身心如意 / 智能按摩机器人 现场证据 2">
+          </div>
+          <div class="body">
+            <div class="rank-line"><span class="rank">#10</span><span>Top 关注</span><span>6.8</span></div>
+            <h3>身心如意 / 智能按摩机器人</h3>
+            <p><strong>投资判断：</strong>办公室和康养场景刚需存在，但机械臂触碰人体的安全责任、硬件成本和服务标准化会显著拉长商业化周期。</p>
+            <p><strong>商业化建议：</strong>先做单部位肩颈/坐姿评估/按摩规划的低风险模块，再和康养门店或办公空间做试点。</p>
+            <p><strong>证据：</strong>IMG_5257.JPG、05_body_detection_massage_robot_demo；项目名按本地材料识别为“身心如意/智能按摩机器人”</p>
+            <p><strong>下一步尽调：</strong>需要硬件安全认证、人体接触力控指标、门店经济模型。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>证据边界与判断口径</h2>
+        <p class="lead"><strong>本版把“可识别事实”和“投资观点”分开：项目名称、图片证据和材料来源必须能在本地材料中直接对应；商业化、风险和排序是基于这些证据的投资人主观判断。</strong></p>
+        <div class="grid-3">
+          <div class="note"><b>更应该奖励真实场景。</b><br>Occam、SecondSight、FinSight、身心如意这类项目的材料能对应到较具体任务，因此更适合进入下一轮尽调。</div>
+          <div class="note"><b>消费项目要看分发能力。</b><br>好朋狗、PocketFriend、DogLife 的核心不是模型，而是线下密度、硬件成本、活动运营和社群冷启动。</div>
+          <div class="note"><b>开源会压低技术溢价。</b><br>机器人、视频、金融、视觉、睡眠和地图社交都有成熟开源底座，壁垒要从工作流、数据、渠道和体验建立。</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>GitHub 类似案例补充</h2>
+        <p class="lead">热门项目的对标不用于简单否定机会，而是帮助判断壁垒该放在哪一层：底层技术、工作流、渠道、数据闭环，还是硬件体验。</p>
+        <div class="sources">
+          <a href="https://github.com/huggingface/lerobot"><b>LeRobot</b><span>机器人学习/具身智能底座</span></a>
+          <a href="https://github.com/NVIDIA/Isaac-GR00T"><b>NVIDIA Isaac-GR00T</b><span>通用机器人模型生态</span></a>
+          <a href="https://github.com/video-db/Director"><b>VideoDB Director</b><span>视频 Agent/自动剪辑对标</span></a>
+          <a href="https://github.com/ghostfolio/ghostfolio"><b>Ghostfolio</b><span>开源财富管理</span></a>
+          <a href="https://github.com/dcajasn/Riskfolio-Lib"><b>Riskfolio-Lib</b><span>组合风险分析</span></a>
+          <a href="https://github.com/Mentra-Community/MentraOS"><b>MentraOS</b><span>智能眼镜 OS</span></a>
+          <a href="https://github.com/raphaelvallat/yasa"><b>YASA</b><span>睡眠分析</span></a>
+          <a href="https://github.com/seemoo-lab/openhaystack"><b>OpenHaystack</b><span>低功耗定位/近场发现对标</span></a>
+          <a href="https://github.com/owntracks/owntracks"><b>OwnTracks</b><span>位置共享/地图社交对标</span></a>
+          <a href="https://github.com/HabitRPG/habitica"><b>Habitica</b><span>游戏化任务和角色成长对标</span></a>
+          <a href="https://github.com/opencv/opencv"><b>OpenCV</b><span>视觉检测底层生态</span></a>
+          <a href="https://github.com/ros-controls/ros2_control"><b>ros2_control</b><span>机器人控制框架</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>下一步投资动作</h2>
+        <table class="question-table">
+          <thead><tr><th>优先级</th><th>动作</th><th>适用项目</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>约 30 分钟创始团队访谈，确认真实目标用户、MVP、成本和项目名。</td><td>全部 Top X</td></tr>
+            <tr><td>2</td><td>要求 1 页商业化假设：付费方、定价、获客渠道、首个试点。</td><td>Occam、SecondSight、FinSight、好朋狗、身心如意</td></tr>
+            <tr><td>3</td><td>要求 7 天内补一个可量化 demo 或真实用户测试。</td><td>Dolly、ConvoSight、PocketFriend、DogLife</td></tr>
+            <tr><td>4</td><td>把消费项目分成“潮玩/活动运营”和“长期 AI 产品”两条孵化路径，不混在一起评价。</td><td>好朋狗、PocketFriend、DogLife、PetPet 等</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      本报告基于 2026-07-27 本地材料复核生成。项目事实仅来自本地照片、视频关键帧和已整理项目库；排序和商业化建议为投资人视角判断。
+    </div>
+  </footer>
+</body>
+</html>
